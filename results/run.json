@@ -1,0 +1,27 @@
+{
+  "data_sha256": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+  "training_weeks": 1200,
+  "validation_weeks": 260,
+  "test_weeks": 366,
+  "test_first": "2018-01-02",
+  "test_last": "2024-12-31",
+  "test_days": 1761,
+  "selected_gamma": 0.0,
+  "selected_risk_penalty": 8.0,
+  "sequential_gamma": 0.9,
+  "sequential_risk_penalty": 2.0,
+  "base_cost_bps": 10,
+  "validation_selected_q_annualized_mean_return_difference_vs_equal_weight_ci95": [
+    -0.032633701687487575,
+    0.0013853125501803183
+  ],
+  "test_allocation_days": {
+    "validation_selected_q": {
+      "inverse_volatility": 1761
+    },
+    "sequential_q": {
+      "inverse_volatility": 1721,
+      "equal_weight": 40
+    }
+  }
+}
