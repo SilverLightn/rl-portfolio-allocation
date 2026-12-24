@@ -51,7 +51,7 @@ python robust_allocation.py
 python -m unittest -q
 ```
 
-All policies are evaluated with identical execution lag and daily compounded P&L, at 0, 10 and 25 bps. The cost-aware policy's assumed cost stays 10 bps in every scenario. The comparison uses full weeks within each window, excluding the week that crosses the year boundary. Each window begins with cash independently. The 2025–September 2026 extension is retrospective, not a prospective test.
+All policies are evaluated with identical execution lag and daily compounded P&L, at 0, 10 and 25 bps. The cost-aware policy's assumed cost stays 10 bps in every scenario. The comparison uses weekly groups wholly within each window, excluding the week that crosses the year boundary between 2024 and 2025; the last partial group ends on September 30, 2026. Each window begins with cash independently. The 2025–September 2026 extension is retrospective, not a prospective test.
 
 ### Net results at 10 bps
 
