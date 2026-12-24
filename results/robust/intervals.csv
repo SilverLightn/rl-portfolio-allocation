@@ -1,0 +1,7 @@
+period,policy,annualized_mean_return_diff_lo,annualized_mean_return_diff_hi
+prior_holdout,sample_minvar,-0.10525400,0.00430765
+prior_holdout,shrinkage_minvar,-0.08815929,0.01103923
+prior_holdout,cost_aware_shrinkage,-0.07394409,0.00077886
+extension,sample_minvar,-0.14907922,0.05533766
+extension,shrinkage_minvar,-0.14158578,0.04606081
+extension,cost_aware_shrinkage,-0.12123473,0.07786446
