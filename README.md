@@ -41,3 +41,27 @@ The validation winner chose a zero discount and held the inverse-volatility temp
 ![Growth of one dollar for the holdout policies](results/equity.png)
 
 This is evidence about a small state and action space with one historical holdout. The research portfolios are return series rather than directly tradable assets. The cost model uses a fixed spread-like charge and assumes price-taking execution. It omits market impact, capacity, and financing. The industry returns can be revised by the data publisher.
+
+## Does cost-aware covariance shrinkage improve the risk/turnover trade-off?
+
+A separate December 2026 experiment compares capped long-only minimum-variance portfolios to the original fixed rules. It uses 126 available daily returns, lagged two sessions, and a 25% per-industry cap. Three versions use the sample covariance, 50% shrinkage toward its diagonal, and shrinkage plus an explicit proportional trading-cost penalty. The last optimizes five-session quadratic risk (risk aversion 5) plus 10 bps per dollar traded against the drifted portfolio. These fixed design parameters were not selected on either evaluation window. The optimizer is convex and checked for feasibility.
+
+```bash
+python robust_allocation.py
+python -m unittest -q
+```
+
+All policies are evaluated with identical execution lag and daily compounded P&L, at 0, 10 and 25 bps. The cost-aware policy's assumed cost stays 10 bps in every scenario. The comparison uses full weeks within each window, excluding the week that crosses the year boundary. Each window begins with cash independently. The 2025–September 2026 extension is retrospective, not a prospective test.
+
+### Net results at 10 bps
+
+| Policy | 2018–24 Sharpe | 2025–Sep26 Sharpe | 2025–Sep26 max DD | 2025–Sep26 annual turnover |
+|---|---:|---:|---:|---:|
+| Equal weight | .684 | .777 | −16.35% | 1.45× |
+| Inverse volatility | .638 | .706 | −14.86% | 2.26× |
+| Top-four momentum | .717 | .467 | −18.64% | 22.27× |
+| Sample minimum variance | .505 | .542 | −12.69% | 5.83× |
+| Shrunk minimum variance | .564 | .517 | −12.56% | 4.02× |
+| Cost-aware shrinkage | .538 | .729 | −11.71% | .60× |
+
+On 435 extension days, the cost-aware optimizer had lower drawdown and substantially lower turnover than the unpenalized sample-covariance optimizer, but equal weight still had the highest Sharpe. The historical comparison on 1,759 days likewise favored simpler rules by Sharpe. A lower drawdown is not evidence of superior risk-adjusted return. The [full sensitivity table](results/robust/metrics.csv), [paired block-bootstrap annualized mean-return intervals](results/robust/intervals.csv), and [source hash and settings](results/robust/run.json) are committed for reproducibility. These research industry portfolios remain non-tradable series with an assumed spread-like cost; current-vintage returns may be revised.

@@ -30,7 +30,7 @@ class Market:
         )
 
 
-def load_returns(path):
+def load_returns(path, end_date="2024-12-31"):
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -53,7 +53,7 @@ def load_returns(path):
     frame.index.name = "date"
     frame.columns = frame.columns.str.strip()
     frame = frame.replace([-99.99, -999], np.nan).astype(float).div(100)
-    frame = frame.sort_index().loc["1989-01-01":"2024-12-31"]
+    frame = frame.sort_index().loc["1989-01-01":end_date]
     if frame.shape[1] != 12 or frame.isna().any().any() or frame.index.has_duplicates:
         raise ValueError("Expected 12 complete daily return series")
     return frame, sha256(raw).hexdigest()

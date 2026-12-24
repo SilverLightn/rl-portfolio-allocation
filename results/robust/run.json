@@ -1,0 +1,24 @@
+{
+  "data_sha256": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+  "windows": [
+    {
+      "period": "prior_holdout",
+      "first": "2018-01-02",
+      "last": "2024-12-27",
+      "weeks": 365
+    },
+    {
+      "period": "extension",
+      "first": "2025-01-06",
+      "last": "2026-09-30",
+      "weeks": 91
+    }
+  ],
+  "lookback": 126,
+  "cap": 0.25,
+  "shrinkage_to_diagonal": 0.5,
+  "risk_aversion": 5.0,
+  "assumed_cost_bps": 10.0,
+  "execution_lag": 2,
+  "note": "fixed parameters, retrospective extension; no claim of prospective holdout"
+}
